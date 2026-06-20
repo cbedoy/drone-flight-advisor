@@ -1,0 +1,81 @@
+{
+  "app": {
+    "title": "Drone Flight Advisor",
+    "subtitle": "Recomendaciones en tiempo real para vuelo de drones según clima, POIs y espacio aéreo"
+  },
+  "nav": {
+    "dashboard": "Panel",
+    "restrictions": "Restricciones",
+    "pois": "POIs",
+    "live": "En Vivo",
+    "photo": "Foto",
+    "video": "Video",
+    "standby": "Espera"
+  },
+  "sidebar": {
+    "currentAnalysis": "Análisis Actual",
+    "configuration": "Configuración",
+    "pointsOfInterest": "Puntos de Interés",
+    "airspaceRestrictions": "Restricciones Aéreas",
+    "searchRadius": "Radio de búsqueda",
+    "refresh": "Actualizar Análisis"
+  },
+  "search": {
+    "placeholder": "Buscar ubicaciones, POIs, espacio aéreo..."
+  },
+  "recommendation": {
+    "fly_drone": "Vuelo de dron recomendado",
+    "photography_only": "Solo fotografía",
+    "video_only": "Solo video",
+    "not_recommended": "No recomendado",
+    "bestTimeWindow": "Mejor Ventana Horaria",
+    "nextOptimalSlot": "próximo horario óptimo",
+    "start": "Inicio",
+    "end": "Fin",
+    "score": "Puntaje",
+    "windSpeed": "Velocidad del Viento",
+    "airspace": "Espacio Aéreo",
+    "light": "Condiciones de Luz",
+    "visibility": "Visibilidad y Lluvia",
+    "pois": "POIs",
+    "restrictions": "restricciones",
+    "weatherSummary": "{{temp}}°C, {{condition}}, viento {{wind}} m/s, {{clouds}}% nubes",
+    "inGoldenHour": "Actualmente en hora dorada — luz excelente para fotografía/video",
+    "inBlueHour": "Actualmente en hora azul — buena luz atmosférica",
+    "nextGoldenHour": "Próxima hora dorada en ~{{minutes}} min",
+    "noRestrictions": "Sin restricciones detectadas",
+    "noPois": "Sin POIs en el rango",
+    "weatherUnavailable": "Datos climáticos no disponibles — usando condiciones estimadas",
+    "conditions_favorable": "Las condiciones son favorables para el vuelo del dron",
+    "conditions_acceptable": "Las condiciones son aceptables para el vuelo con precaución",
+    "multiple_factors_suboptimal": "Múltiples factores son subóptimos",
+    "wind_and_visibility_bad": "Viento fuerte y mala visibilidad hacen que el vuelo no sea seguro"
+  },
+  "factors": {
+    "wind": {
+      "good": "Viento: {{speed}} m/s ({{kmh}} km/h)",
+      "warning": "Viento: {{speed}} m/s ({{kmh}} km/h), ráfaga: {{gust}} m/s",
+      "bad": "Viento de {{speed}} m/s ({{kmh}} km/h) supera el límite seguro"
+    },
+    "airspace": {
+      "none": "Sin zonas restringidas detectadas",
+      "critical": "{{count}} restricción(es) crítica(s) cercanas (aeropuerto/militar)",
+      "high": "{{count}} zona(s) de alta severidad cercanas",
+      "warning": "{{count}} zona(s) de restricción cercanas (no críticas)"
+    },
+    "visibility": {
+      "rainHigh": "Probabilidad de lluvia {{prob}}% — alto riesgo de daño al equipo",
+      "overcast": "Nublado ({{clouds}}% nubes) — mala visibilidad e iluminación",
+      "lowVis": "Visibilidad {{km}} km — inseguro para volar",
+      "rainModerate": "Probabilidad de lluvia {{prob}}% — riesgo moderado",
+      "acceptable": "Visibilidad {{km}} km — aceptable",
+      "good": "Visibilidad {{km}} km, {{clouds}}% nubes"
+    },
+    "light": {
+      "inGolden": "Actualmente en hora dorada — luz excelente para fotografía/video",
+      "inBlue": "Actualmente en hora azul — buena luz atmosférica",
+      "nextGolden": "Próxima hora dorada en ~{{minutes}} min",
+      "far": "Próxima hora dorada en ~{{minutes}} min"
+    }
+  }
+}

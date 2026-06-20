@@ -1,0 +1,81 @@
+{
+  "app": {
+    "title": "Drone Flight Advisor",
+    "subtitle": "Real-time drone flight recommendations based on weather, POIs, and airspace"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "restrictions": "Restrictions",
+    "pois": "POIs",
+    "live": "Live",
+    "photo": "Photo",
+    "video": "Video",
+    "standby": "Standby"
+  },
+  "sidebar": {
+    "currentAnalysis": "Current Analysis",
+    "configuration": "Configuration",
+    "pointsOfInterest": "Points of Interest",
+    "airspaceRestrictions": "Airspace Restrictions",
+    "searchRadius": "Search radius",
+    "refresh": "Refresh Analysis"
+  },
+  "search": {
+    "placeholder": "Search locations, POIs, airspace..."
+  },
+  "recommendation": {
+    "fly_drone": "Drone flight recommended",
+    "photography_only": "Photography only",
+    "video_only": "Video only",
+    "not_recommended": "Not recommended",
+    "bestTimeWindow": "Best Time Window",
+    "nextOptimalSlot": "next optimal slot",
+    "start": "Start",
+    "end": "End",
+    "score": "Score",
+    "windSpeed": "Wind Speed",
+    "airspace": "Airspace Restrictions",
+    "light": "Light Conditions",
+    "visibility": "Visibility & Rain",
+    "pois": "POIs",
+    "restrictions": "restrictions",
+    "weatherSummary": "{{temp}}°C, {{condition}}, wind {{wind}} m/s, {{clouds}}% clouds",
+    "inGoldenHour": "Currently in golden hour — excellent light for photography/video",
+    "inBlueHour": "Currently in blue hour — good atmospheric light",
+    "nextGoldenHour": "Next golden hour in ~{{minutes}} min",
+    "noRestrictions": "No restrictions detected",
+    "noPois": "No POIs found in range",
+    "weatherUnavailable": "Weather data unavailable — using estimated conditions",
+    "conditions_favorable": "Conditions are favorable for drone flight",
+    "conditions_acceptable": "Conditions are acceptable for drone flight with caution",
+    "multiple_factors_suboptimal": "Multiple factors are suboptimal",
+    "wind_and_visibility_bad": "Strong wind and poor visibility make flight unsafe"
+  },
+  "factors": {
+    "wind": {
+      "good": "Wind: {{speed}} m/s ({{kmh}} km/h)",
+      "warning": "Wind: {{speed}} m/s ({{kmh}} km/h), gust: {{gust}} m/s",
+      "bad": "Wind of {{speed}} m/s ({{kmh}} km/h) exceeds safe limit"
+    },
+    "airspace": {
+      "none": "No restricted zones detected",
+      "critical": "{{count}} critical restriction(s) nearby (airport/military)",
+      "high": "{{count}} high-severity restriction zone(s) nearby",
+      "warning": "{{count}} restriction zone(s) nearby (non-critical)"
+    },
+    "visibility": {
+      "rainHigh": "Rain probability {{prob}}% — high risk of equipment damage",
+      "overcast": "Overcast ({{clouds}}% clouds) — poor lighting and visibility",
+      "lowVis": "Visibility {{km}} km — unsafe for flight",
+      "rainModerate": "Rain probability {{prob}}% — moderate risk",
+      "acceptable": "Visibility {{km}} km — acceptable",
+      "good": "Visibility {{km}} km, {{clouds}}% clouds"
+    },
+    "light": {
+      "inGolden": "Currently in golden hour — excellent light for photography/video",
+      "inBlue": "Currently in blue hour — good atmospheric light",
+      "nextGolden": "Next golden hour in ~{{minutes}} min",
+      "far": "Next golden hour in ~{{minutes}} min"
+    }
+  }
+}
