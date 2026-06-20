@@ -8,6 +8,7 @@ React web application that recommends drone flight, photography, or video based 
 - Zustand (state management)
 - Leaflet + react-leaflet (map)
 - Axios (HTTP client)
+- i18next + react-i18next + i18next-browser-languagedetector (i18n)
 - SunCalc (solar position / golden hour)
 
 ## APIs
@@ -70,6 +71,15 @@ src/
         ├── RadiusSlider.tsx
         └── LoadIndicator.tsx
 ```
+
+## i18n
+
+- **English** and **Spanish** supported.
+- Language auto-detected from browser (`navigator.language`). Falls back to English.
+- Language toggle buttons (EN/ES) in the sidebar header.
+- Translations are in `src/i18n/locales/{en,es}.json`.
+- The pure domain layer (models + use cases) returns structured keys (`factorKey` + `detailKey`) instead of hardcoded strings. The presentation layer resolves them via `useTranslation`.
+- When adding new user-facing text, add translation keys to both locale files.
 
 ## Development Rules
 
