@@ -75,7 +75,7 @@ src/
 
 - **Every change must be committed in its own commit** — no monolithic commits. Each logical change (new feature, bug fix, refactor, dependency update, config change) gets its own commit with a descriptive message.
 - Use conventional commit messages in English: `Add ...`, `Fix ...`, `Implement ...`, `Refactor ...`, `Update ...`.
-- Run `npm run build` before finalizing to verify no TypeScript errors or warnings.
+- Run `npm start` to launch the dev server at `http://localhost:3000` and verify the app compiles and loads without errors in the browser. Run `npm run build` to verify the production build has no TypeScript errors or warnings.
 - Keep the domain layer (models + use cases) free of browser APIs and framework imports — pure Kotlin-style modules.
 - Each data source (weather, POIs, airspace) must degrade independently with its own loading/error state.
 - Prefer a single HTTP client (Axios) for all external APIs.
