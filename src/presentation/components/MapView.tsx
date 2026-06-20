@@ -15,11 +15,18 @@ const poiIcons: Record<string, L.DivIcon> = {
 };
 
 const restrictionColors: Record<string, string> = {
-  [RestrictionSeverity.Critical]: '#ef4444',
+  [RestrictionSeverity.Critical]: '#EF5350',
   [RestrictionSeverity.High]: '#f97316',
-  [RestrictionSeverity.Medium]: '#eab308',
-  [RestrictionSeverity.Low]: '#22c55e',
+  [RestrictionSeverity.Medium]: '#D4A76A',
+  [RestrictionSeverity.Low]: '#4CAF50',
 };
+
+const userIcon = L.divIcon({
+  className: 'user-marker',
+  html: '<div style="width:16px;height:16px;background:#D4A76A;border:3px solid #1E1E1E;border-radius:50%;box-shadow:0 0 12px rgba(212,167,106,0.5);"></div>',
+  iconSize: [16, 16],
+  iconAnchor: [8, 8],
+});
 
 function MapUpdater() {
   const map = useMap();
@@ -44,33 +51,34 @@ export function MapView() {
     : [40.4168, -3.7038];
 
   return (
-    <div className="map-wrapper">
+    <div className="map-wrapper" style={{ width: '100%', height: '100%' }}>
       <MapContainer
         center={defaultCenter}
         zoom={11}
         className="map-container"
-        zoomControl={false}
+        zoomControl={true}
+        style={{ width: '100%', height: '100%' }}
       >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          url="https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png"
         />
         <MapUpdater />
 
         {location && (
           <>
-            <Marker position={[location.lat, location.lng]}>
+            <Marker position={[location.lat, location.lng]} icon={userIcon}>
               <Popup>Your location</Popup>
             </Marker>
             <Circle
               center={[location.lat, location.lng]}
               radius={radiusKm * 1000}
               pathOptions={{
-                color: '#3b82f6',
-                fillColor: '#3b82f6',
-                fillOpacity: 0.08,
-                weight: 2,
-                dashArray: '5, 5',
+                color: '#D4A76A',
+                fillColor: '#D4A76A',
+                fillOpacity: 0.06,
+                weight: 1.5,
+                dashArray: '4, 6',
               }}
             />
           </>
@@ -95,10 +103,10 @@ export function MapView() {
             center={[r.lat, r.lng]}
             radius={r.radiusKm * 1000}
             pathOptions={{
-              color: restrictionColors[r.severity] ?? '#ef4444',
-              fillColor: restrictionColors[r.severity] ?? '#ef4444',
-              fillOpacity: 0.15,
-              weight: 2,
+              color: restrictionColors[r.severity] ?? '#EF5350',
+              fillColor: restrictionColors[r.severity] ?? '#EF5350',
+              fillOpacity: 0.1,
+              weight: 1.5,
             }}
           >
             <Popup>
