@@ -84,8 +84,10 @@ export class LightUseCase {
         name: 'Light Conditions',
         score: 100,
         weight: 0.15,
-        details: 'Currently in golden hour — excellent light for photography/video',
+        details: '',
         status: 'good',
+        factorKey: 'light',
+        detailKey: 'inGolden',
       };
     }
 
@@ -94,8 +96,10 @@ export class LightUseCase {
         name: 'Light Conditions',
         score: 70,
         weight: 0.15,
-        details: 'Currently in blue hour — good atmospheric light',
+        details: '',
         status: 'good',
+        factorKey: 'light',
+        detailKey: 'inBlue',
       };
     }
 
@@ -108,22 +112,16 @@ export class LightUseCase {
 
     const nextIn = Math.min(nextGoldenEvening, nextGoldenMorning);
 
-    if (nextIn < 180) {
-      return {
-        name: 'Light Conditions',
-        score: 60,
-        weight: 0.15,
-        details: `Next golden hour in ~${nextIn} min`,
-        status: 'warning',
-      };
-    }
-
+    const detailKey = nextIn < 180 ? 'nextGolden' : 'far';
     return {
       name: 'Light Conditions',
-      score: 40,
+      score: detailKey === 'nextGolden' ? 60 : 40,
       weight: 0.15,
-      details: `Next golden hour in ~${nextIn} min`,
+      details: '',
       status: 'warning',
+      factorKey: 'light',
+      detailKey,
+      detailParams: { minutes: nextIn },
     };
   }
 

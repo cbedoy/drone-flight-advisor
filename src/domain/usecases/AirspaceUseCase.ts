@@ -8,8 +8,10 @@ export class AirspaceUseCase {
         name: 'Airspace Restrictions',
         score: 100,
         weight: 0.30,
-        details: 'No restricted zones detected',
+        details: '',
         status: 'good',
+        factorKey: 'airspace',
+        detailKey: 'none',
       };
     }
 
@@ -25,8 +27,11 @@ export class AirspaceUseCase {
         name: 'Airspace Restrictions',
         score: 0,
         weight: 0.30,
-        details: `${critical} critical restriction(s) nearby (airport/military)`,
+        details: '',
         status: 'bad',
+        factorKey: 'airspace',
+        detailKey: 'critical',
+        detailParams: { count: critical },
       };
     }
 
@@ -35,8 +40,11 @@ export class AirspaceUseCase {
         name: 'Airspace Restrictions',
         score: 30,
         weight: 0.30,
-        details: `${high} high-severity restriction zone(s) nearby`,
+        details: '',
         status: 'warning',
+        factorKey: 'airspace',
+        detailKey: 'high',
+        detailParams: { count: high },
       };
     }
 
@@ -44,8 +52,11 @@ export class AirspaceUseCase {
       name: 'Airspace Restrictions',
       score: 70,
       weight: 0.30,
-      details: `${restrictions.length} restriction zone(s) nearby (non-critical)`,
+      details: '',
       status: 'warning',
+      factorKey: 'airspace',
+      detailKey: 'warning',
+      detailParams: { count: restrictions.length },
     };
   }
 }

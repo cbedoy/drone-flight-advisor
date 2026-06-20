@@ -10,8 +10,11 @@ export class VisibilityUseCase {
         name: 'Visibility & Rain',
         score: 20,
         weight: 0.20,
-        details: `Rain probability ${weather.rainProbability}% — high risk of equipment damage`,
+        details: '',
         status: 'bad',
+        factorKey: 'visibility',
+        detailKey: 'rainHigh',
+        detailParams: { prob: weather.rainProbability.toFixed(0) },
       };
     }
 
@@ -20,8 +23,11 @@ export class VisibilityUseCase {
         name: 'Visibility & Rain',
         score: 30,
         weight: 0.20,
-        details: `Overcast (${weather.cloudiness}% clouds) — poor lighting and visibility`,
+        details: '',
         status: 'bad',
+        factorKey: 'visibility',
+        detailKey: 'overcast',
+        detailParams: { clouds: weather.cloudiness.toFixed(0) },
       };
     }
 
@@ -30,8 +36,11 @@ export class VisibilityUseCase {
         name: 'Visibility & Rain',
         score: 15,
         weight: 0.20,
-        details: `Visibility ${visibilityKm.toFixed(1)} km — unsafe for flight`,
+        details: '',
         status: 'bad',
+        factorKey: 'visibility',
+        detailKey: 'lowVis',
+        detailParams: { km: visibilityKm.toFixed(1) },
       };
     }
 
@@ -40,8 +49,11 @@ export class VisibilityUseCase {
         name: 'Visibility & Rain',
         score: 60,
         weight: 0.20,
-        details: `Rain probability ${weather.rainProbability}% — moderate risk`,
+        details: '',
         status: 'warning',
+        factorKey: 'visibility',
+        detailKey: 'rainModerate',
+        detailParams: { prob: weather.rainProbability.toFixed(0) },
       };
     }
 
@@ -50,8 +62,11 @@ export class VisibilityUseCase {
         name: 'Visibility & Rain',
         score: 70,
         weight: 0.20,
-        details: `Visibility ${visibilityKm.toFixed(1)} km — acceptable`,
+        details: '',
         status: 'warning',
+        factorKey: 'visibility',
+        detailKey: 'acceptable',
+        detailParams: { km: visibilityKm.toFixed(1) },
       };
     }
 
@@ -59,8 +74,11 @@ export class VisibilityUseCase {
       name: 'Visibility & Rain',
       score: 100,
       weight: 0.20,
-      details: `Visibility ${visibilityKm.toFixed(1)} km, ${weather.cloudiness}% clouds`,
+      details: '',
       status: 'good',
+      factorKey: 'visibility',
+      detailKey: 'good',
+      detailParams: { km: visibilityKm.toFixed(1), clouds: weather.cloudiness.toFixed(0) },
     };
   }
 }

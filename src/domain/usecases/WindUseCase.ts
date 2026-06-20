@@ -2,16 +2,20 @@ import { RecommendationFactor } from '../model/Recommendation';
 
 export class WindUseCase {
   evaluate(windSpeed: number, windGust: number): RecommendationFactor {
-    const safeLimit = 8; // m/s (~29 km/h)
+    const safeLimit = 8;
     const gustLimit = 12;
+    const kmh = (windSpeed * 3.6).toFixed(1);
 
     if (windSpeed <= 5) {
       return {
         name: 'Wind Speed',
         score: 100,
         weight: 0.35,
-        details: `Wind: ${windSpeed} m/s (${(windSpeed * 3.6).toFixed(1)} km/h)`,
+        details: '',
         status: 'good',
+        factorKey: 'wind',
+        detailKey: 'good',
+        detailParams: { speed: windSpeed.toFixed(1), kmh, gust: windGust.toFixed(1) },
       };
     }
 
@@ -21,8 +25,11 @@ export class WindUseCase {
         name: 'Wind Speed',
         score,
         weight: 0.35,
-        details: `Wind: ${windSpeed} m/s (${(windSpeed * 3.6).toFixed(1)} km/h), gust: ${windGust} m/s`,
+        details: '',
         status: 'warning',
+        factorKey: 'wind',
+        detailKey: 'warning',
+        detailParams: { speed: windSpeed.toFixed(1), kmh, gust: windGust.toFixed(1) },
       };
     }
 
@@ -30,8 +37,11 @@ export class WindUseCase {
       name: 'Wind Speed',
       score: Math.max(0, 30 - (windSpeed - safeLimit) * 5),
       weight: 0.35,
-      details: `Wind of ${windSpeed} m/s (${(windSpeed * 3.6).toFixed(1)} km/h) exceeds safe limit`,
+      details: '',
       status: 'bad',
+      factorKey: 'wind',
+      detailKey: 'bad',
+      detailParams: { speed: windSpeed.toFixed(1), kmh, gust: windGust.toFixed(1) },
     };
   }
 }

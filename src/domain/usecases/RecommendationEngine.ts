@@ -43,44 +43,55 @@ export class RecommendationEngine {
     overallScore = Math.round(overallScore / totalWeight);
 
     let activity: ActivityRecommendation;
-    let mainReason: string;
+    let mainReasonKey: string;
+    let mainReasonParams: Record<string, string | number> | undefined;
 
     if (hasBadAirspace) {
       activity = 'not_recommended';
-      mainReason = airspaceFactor.details;
+      mainReasonKey = `factors.airspace.${airspaceFactor.detailKey}`;
+      mainReasonParams = airspaceFactor.detailParams;
     } else if (hasBadWind && hasBadVisibility) {
       activity = 'not_recommended';
-      mainReason = `${windFactor.details}. ${visibilityFactor.details}`;
+      mainReasonKey = 'wind_and_visibility_bad';
     } else if (hasBadWind) {
       activity = 'photography_only';
-      mainReason = windFactor.details;
+      mainReasonKey = `factors.wind.${windFactor.detailKey}`;
+      mainReasonParams = windFactor.detailParams;
     } else if (hasBadVisibility) {
       activity = 'video_only';
-      mainReason = visibilityFactor.details;
+      mainReasonKey = `factors.visibility.${visibilityFactor.detailKey}`;
+      mainReasonParams = visibilityFactor.detailParams;
     } else if (overallScore >= 75) {
       activity = 'fly_drone';
-      mainReason = 'Conditions are favorable for drone flight';
+      mainReasonKey = 'conditions_favorable';
     } else if (overallScore >= 50) {
       activity = 'fly_drone';
-      mainReason = 'Conditions are acceptable for drone flight with caution';
+      mainReasonKey = 'conditions_acceptable';
     } else {
       activity = 'not_recommended';
-      mainReason = 'Multiple factors are suboptimal';
+      mainReasonKey = 'multiple_factors_suboptimal';
     }
 
     const bestTimeWindow = this.lightUseCase.getBestTimeWindow(location);
 
-    const weatherSummary = `${weather.temperature}°C, ${weather.condition}, wind ${weather.windSpeed} m/s, ${weather.cloudiness}% clouds`;
-
     return {
       overallScore,
       activity,
-      mainReason,
+      mainReason: '',
+      mainReasonKey,
+      mainReasonParams,
       factors,
       bestTimeWindow,
       nearbyPOIs: pois.length,
       restrictions: restrictions.length,
-      weatherSummary,
+      weatherSummary: '',
+      weatherSummaryKey: 'recommendation.weatherSummary',
+      weatherSummaryParams: {
+        temp: weather.temperature.toFixed(0),
+        condition: weather.condition,
+        wind: weather.windSpeed.toFixed(1),
+        clouds: weather.cloudiness.toFixed(0),
+      },
     };
   }
 }
