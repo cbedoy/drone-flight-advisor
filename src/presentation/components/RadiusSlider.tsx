@@ -4,9 +4,10 @@ export function RadiusSlider() {
   const { radiusKm, setRadius } = useAppStore();
 
   return (
-    <div className="radius-slider">
+    <div className="radius-control">
       <label htmlFor="radius">
-        Search radius: <strong>{radiusKm} km</strong>
+        Search radius
+        <span className="slider-value">{radiusKm} km</span>
       </label>
       <input
         id="radius"
