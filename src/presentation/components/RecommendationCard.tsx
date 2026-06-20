@@ -1,40 +1,56 @@
-import { Recommendation } from '../../domain/model/Recommendation';
-import { RecommendationFactor } from '../../domain/model/Recommendation';
+import { Recommendation, RecommendationFactor } from '../../domain/model/Recommendation';
 
 function getActivityLabel(activity: string): string {
   switch (activity) {
-    case 'fly_drone': return 'Recommend flying drone';
-    case 'photography_only': return 'Recommend photography (no flight)';
-    case 'video_only': return 'Recommend video (no flight)';
+    case 'fly_drone': return 'Drone flight recommended';
+    case 'photography_only': return 'Photography only';
+    case 'video_only': return 'Video only';
     case 'not_recommended': return 'Not recommended';
     default: return activity;
   }
 }
 
-function getActivityIcon(activity: string): string {
-  switch (activity) {
-    case 'fly_drone': return '🛸';
-    case 'photography_only': return '📷';
-    case 'video_only': return '🎥';
-    case 'not_recommended': return '⛔';
-    default: return '❓';
-  }
+function getScoreColor(score: number): string {
+  if (score >= 75) return '#4CAF50';
+  if (score >= 50) return '#D4A76A';
+  if (score >= 30) return '#f97316';
+  return '#EF5350';
 }
 
-function getScoreColor(score: number): string {
-  if (score >= 75) return '#22c55e';
-  if (score >= 50) return '#eab308';
-  if (score >= 30) return '#f97316';
-  return '#ef4444';
+function ScoreRing({ score }: { score: number }) {
+  const color = getScoreColor(score);
+  const radius = 20;
+  const circumference = 2 * Math.PI * radius;
+  const offset = circumference - (score / 100) * circumference;
+
+  return (
+    <div className="rec-score-ring">
+      <svg viewBox="0 0 48 48">
+        <circle className="rec-score-ring-bg" cx="24" cy="24" r={radius} />
+        <circle
+          className="rec-score-ring-fill"
+          cx="24"
+          cy="24"
+          r={radius}
+          stroke={color}
+          strokeDasharray={circumference}
+          strokeDashoffset={offset}
+        />
+      </svg>
+      <div className="rec-score-ring-text" style={{ color }}>
+        {score}
+      </div>
+    </div>
+  );
 }
 
 function FactorBar({ factor }: { factor: RecommendationFactor }) {
-  const color = factor.status === 'good' ? '#22c55e' : factor.status === 'warning' ? '#eab308' : '#ef4444';
+  const color = factor.status === 'good' ? '#4CAF50' : factor.status === 'warning' ? '#D4A76A' : '#EF5350';
   return (
-    <div className="factor">
+    <div className="factor-item">
       <div className="factor-header">
         <span className="factor-name">{factor.name}</span>
-        <span className="factor-score">{factor.score}/100</span>
+        <span className="factor-score" style={{ color }}>{factor.score}</span>
       </div>
       <div className="factor-bar-bg">
         <div
@@ -50,20 +66,6 @@ function FactorBar({ factor }: { factor: RecommendationFactor }) {
   );
 }
 
-function formatTime(date: Date): string {
-  return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-}
-
-function formatWindowLabel(type: string): string {
-  switch (type) {
-    case 'golden_hour_morning': return 'Morning Golden Hour';
-    case 'golden_hour_evening': return 'Evening Golden Hour';
-    case 'blue_hour_morning': return 'Morning Blue Hour';
-    case 'blue_hour_evening': return 'Evening Blue Hour';
-    default: return type;
-  }
-}
-
 interface Props {
   recommendation: Recommendation;
 }
@@ -71,42 +73,22 @@ interface Props {
 export function RecommendationCard({ recommendation }: Props) {
   const r = recommendation;
   return (
-    <div className="recommendation-card">
+    <div>
       <div className="rec-header">
-        <span className="rec-icon">{getActivityIcon(r.activity)}</span>
+        <ScoreRing score={r.overallScore} />
         <div className="rec-info">
           <div className="rec-activity">{getActivityLabel(r.activity)}</div>
-          <div className="rec-score-wrapper">
-            <div className="rec-score-bar-bg">
-              <div
-                className="rec-score-bar-fill"
-                style={{
-                  width: `${r.overallScore}%`,
-                  backgroundColor: getScoreColor(r.overallScore),
-                }}
-              />
-            </div>
-            <span className="rec-score-text">{r.overallScore}/100</span>
-          </div>
+          <div className="rec-reason">{r.mainReason}</div>
         </div>
       </div>
 
-      <div className="rec-reason">{r.mainReason}</div>
-
-      <div className="rec-meta">
-        <span>📍 {r.nearbyPOIs} POIs</span>
-        <span>✈️ {r.restrictions} restrictions</span>
-        <span>🌤️ {r.weatherSummary}</span>
+      <div className="rec-meta-row">
+        <div className="rec-meta-item">📍 {r.nearbyPOIs} POIs</div>
+        <div className="rec-meta-item">✈️ {r.restrictions} restrictions</div>
+        <div className="rec-meta-item">🌤️ {r.weatherSummary}</div>
       </div>
 
-      {r.bestTimeWindow && (
-        <div className="rec-best-time">
-          <strong>Best time:</strong> {formatWindowLabel(r.bestTimeWindow.type)} —{' '}
-          {formatTime(r.bestTimeWindow.start)} to {formatTime(r.bestTimeWindow.end)}
-        </div>
-      )}
-
-      <div className="rec-factors">
+      <div className="factors-section">
         {r.factors.map((f, i) => (
           <FactorBar key={i} factor={f} />
         ))}
