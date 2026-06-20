@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useAppStore } from '../store/appStore';
 import { POIType } from '../../domain/model/PointOfInterest';
 
@@ -11,10 +12,11 @@ const typeColors: Record<string, string> = {
 };
 
 export function POIList() {
+  const { t } = useTranslation();
   const { pois } = useAppStore();
 
   if (pois.length === 0) {
-    return <div style={{ fontSize: 12, color: 'var(--text-muted)', padding: '4px 0' }}>No POIs found in range</div>;
+    return <div style={{ fontSize: 12, color: 'var(--text-muted)', padding: '4px 0' }}>{t('recommendation.noPois')}</div>;
   }
 
   const byType = pois.slice(0, 50).reduce((acc, poi) => {

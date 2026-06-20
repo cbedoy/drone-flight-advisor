@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useAppStore } from '../store/appStore';
 import { RestrictionSeverity } from '../../domain/model/AirspaceRestriction';
 
@@ -9,10 +10,11 @@ const severityColors: Record<string, string> = {
 };
 
 export function RestrictionList() {
+  const { t } = useTranslation();
   const { restrictions } = useAppStore();
 
   if (restrictions.length === 0) {
-    return <div style={{ fontSize: 12, color: 'var(--text-muted)', padding: '4px 0' }}>No restrictions detected</div>;
+    return <div style={{ fontSize: 12, color: 'var(--text-muted)', padding: '4px 0' }}>{t('recommendation.noRestrictions')}</div>;
   }
 
   return (

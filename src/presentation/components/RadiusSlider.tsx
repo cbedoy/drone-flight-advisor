@@ -1,12 +1,14 @@
+import { useTranslation } from 'react-i18next';
 import { useAppStore } from '../store/appStore';
 
 export function RadiusSlider() {
+  const { t } = useTranslation();
   const { radiusKm, setRadius } = useAppStore();
 
   return (
     <div className="radius-control">
       <label htmlFor="radius">
-        Search radius
+        {t('sidebar.searchRadius')}
         <span className="slider-value">{radiusKm} km</span>
       </label>
       <input

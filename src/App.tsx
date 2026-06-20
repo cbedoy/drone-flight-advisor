@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useAppStore } from './presentation/store/appStore';
 import { RadiusSlider } from './presentation/components/RadiusSlider';
 import { RecommendationCard } from './presentation/components/RecommendationCard';
@@ -9,18 +10,20 @@ import { LoadingOverlay } from './presentation/components/LoadIndicator';
 import { ActivityRecommendation } from './domain/model/Recommendation';
 import './App.css';
 
-function getActivityForNav(activity: ActivityRecommendation | undefined): string {
+function getActivityKey(activity: ActivityRecommendation | undefined): string {
   switch (activity) {
-    case 'fly_drone': return 'Live';
-    case 'photography_only': return 'Photo';
-    case 'video_only': return 'Video';
-    default: return 'Standby';
+    case 'fly_drone': return 'nav.live';
+    case 'photography_only': return 'nav.photo';
+    case 'video_only': return 'nav.video';
+    default: return 'nav.standby';
   }
 }
 
 function App() {
   const { recommendation, fetchAll, dataLoadStates } = useAppStore();
+  const { t, i18n } = useTranslation();
   const [activeNav, setActiveNav] = useState('dashboard');
+  const currentLang = i18n.language?.startsWith('es') ? 'es' : 'en';
 
   useEffect(() => {
     fetchAll();
@@ -34,7 +37,32 @@ function App() {
         <div className="sidebar-header">
           <div className="sidebar-logo">
             <div className="sidebar-logo-icon">🛸</div>
-            <span className="sidebar-logo-text">Drone Advisor</span>
+            <span className="sidebar-logo-text">{t('app.title')}</span>
+          </div>
+
+          <div style={{ display: 'flex', gap: 4, marginBottom: 12 }}>
+            <button
+              onClick={() => i18n.changeLanguage('en')}
+              style={{
+                flex: 1, padding: '4px 8px', borderRadius: 6, border: '1px solid var(--border)',
+                background: currentLang === 'en' ? 'var(--bg-active)' : 'transparent',
+                color: currentLang === 'en' ? 'var(--accent)' : 'var(--text-muted)',
+                fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit',
+              }}
+            >
+              EN
+            </button>
+            <button
+              onClick={() => i18n.changeLanguage('es')}
+              style={{
+                flex: 1, padding: '4px 8px', borderRadius: 6, border: '1px solid var(--border)',
+                background: currentLang === 'es' ? 'var(--bg-active)' : 'transparent',
+                color: currentLang === 'es' ? 'var(--accent)' : 'var(--text-muted)',
+                fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit',
+              }}
+            >
+              ES
+            </button>
           </div>
 
           <nav className="sidebar-nav">
@@ -43,10 +71,10 @@ function App() {
               onClick={() => setActiveNav('dashboard')}
             >
               <span className="nav-icon">◈</span>
-              <span className="nav-label">Dashboard</span>
+              <span className="nav-label">{t('nav.dashboard')}</span>
               {recommendation && (
                 <span className="nav-badge-live">
-                  {getActivityForNav(recommendation.activity)}
+                  {t(getActivityKey(recommendation.activity))}
                 </span>
               )}
             </div>
@@ -55,7 +83,7 @@ function App() {
               onClick={() => setActiveNav('issues')}
             >
               <span className="nav-icon">⚠</span>
-              <span className="nav-label">Restrictions</span>
+              <span className="nav-label">{t('nav.restrictions')}</span>
               <span className="nav-badge">{recommendation?.restrictions ?? 0}</span>
             </div>
             <div
@@ -63,7 +91,7 @@ function App() {
               onClick={() => setActiveNav('stations')}
             >
               <span className="nav-icon">📍</span>
-              <span className="nav-label">POIs</span>
+              <span className="nav-label">{t('nav.pois')}</span>
               <span className="nav-badge">{recommendation?.nearbyPOIs ?? 0}</span>
             </div>
           </nav>
@@ -74,9 +102,9 @@ function App() {
             <div className="sidebar-card">
               <div className="sidebar-card-header">
                 <span className="card-icon">📊</span>
-                Current Analysis
+                {t('sidebar.currentAnalysis')}
                 <div className="live-badge" style={{ marginLeft: 'auto' }}>
-                  Live
+                  {t('nav.live')}
                 </div>
               </div>
               <div className="sidebar-card-body">
@@ -87,14 +115,14 @@ function App() {
 
           {dataLoadStates.weather.error && (
             <div className="alert alert-warning">
-              ⚠️ Weather data unavailable — using estimated conditions
+              ⚠️ {t('recommendation.weatherUnavailable')}
             </div>
           )}
 
           <div className="sidebar-card">
             <div className="sidebar-card-header">
               <span className="card-icon">⚙</span>
-              Configuration
+              {t('sidebar.configuration')}
             </div>
             <div className="sidebar-card-body">
               <RadiusSlider />
@@ -108,7 +136,7 @@ function App() {
                   dataLoadStates.airspace.loading
                 }
               >
-                ⟳ Refresh Analysis
+                ⟳ {t('sidebar.refresh')}
               </button>
             </div>
           </div>
@@ -116,7 +144,7 @@ function App() {
           <div className="sidebar-card">
             <div className="sidebar-card-header">
               <span className="card-icon">🏞</span>
-              Points of Interest
+              {t('sidebar.pointsOfInterest')}
               <span className="card-count">{useAppStore.getState().pois.length}</span>
             </div>
             <div className="sidebar-card-body">
@@ -127,7 +155,7 @@ function App() {
           <div className="sidebar-card">
             <div className="sidebar-card-header">
               <span className="card-icon">✈</span>
-              Airspace Restrictions
+              {t('sidebar.airspaceRestrictions')}
               <span className="card-count">{useAppStore.getState().restrictions.length}</span>
             </div>
             <div className="sidebar-card-body">
@@ -143,7 +171,7 @@ function App() {
           <input
             className="search-input"
             type="text"
-            placeholder="Search locations, POIs, airspace..."
+            placeholder={t('search.placeholder')}
             readOnly
           />
         </div>
@@ -157,28 +185,28 @@ function App() {
             <div className="detail-card-header">
               <span className="detail-card-icon">☀</span>
               <div className="detail-card-title">
-                Best Time Window
+                {t('recommendation.bestTimeWindow')}
                 <span className={`status-dot ${recommendation.overallScore >= 60 ? 'active' : 'warning'}`} />
               </div>
             </div>
             <div className="detail-card-address">
-              {recommendation.bestTimeWindow.type.replace(/_/g, ' ')} — next optimal slot
+              {recommendation.bestTimeWindow.type.replace(/_/g, ' ')} — {t('recommendation.nextOptimalSlot')}
             </div>
             <div className="detail-card-stats">
               <div className="stat-item">
-                <span className="stat-label">Start</span>
+                <span className="stat-label">{t('recommendation.start')}</span>
                 <span className="stat-value">
-                  {recommendation.bestTimeWindow.start.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                  {recommendation.bestTimeWindow.start.toLocaleTimeString(currentLang === 'es' ? 'es-ES' : 'en-US', { hour: '2-digit', minute: '2-digit' })}
                 </span>
               </div>
               <div className="stat-item">
-                <span className="stat-label">End</span>
+                <span className="stat-label">{t('recommendation.end')}</span>
                 <span className="stat-value">
-                  {recommendation.bestTimeWindow.end.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                  {recommendation.bestTimeWindow.end.toLocaleTimeString(currentLang === 'es' ? 'es-ES' : 'en-US', { hour: '2-digit', minute: '2-digit' })}
                 </span>
               </div>
               <div className="stat-item">
-                <span className="stat-label">Score</span>
+                <span className="stat-label">{t('recommendation.score')}</span>
                 <span className="stat-value" style={{ color: 'var(--accent)' }}>
                   {recommendation.overallScore}
                 </span>

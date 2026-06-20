@@ -1,14 +1,5 @@
+import { useTranslation } from 'react-i18next';
 import { Recommendation, RecommendationFactor } from '../../domain/model/Recommendation';
-
-function getActivityLabel(activity: string): string {
-  switch (activity) {
-    case 'fly_drone': return 'Drone flight recommended';
-    case 'photography_only': return 'Photography only';
-    case 'video_only': return 'Video only';
-    case 'not_recommended': return 'Not recommended';
-    default: return activity;
-  }
-}
 
 function getScoreColor(score: number): string {
   if (score >= 75) return '#4CAF50';
@@ -44,12 +35,12 @@ function ScoreRing({ score }: { score: number }) {
   );
 }
 
-function FactorBar({ factor }: { factor: RecommendationFactor }) {
+function FactorBar({ factor }: { factor: RecommendationFactor & { displayName: string; displayDetail: string } }) {
   const color = factor.status === 'good' ? '#4CAF50' : factor.status === 'warning' ? '#D4A76A' : '#EF5350';
   return (
     <div className="factor-item">
       <div className="factor-header">
-        <span className="factor-name">{factor.name}</span>
+        <span className="factor-name">{factor.displayName}</span>
         <span className="factor-score" style={{ color }}>{factor.score}</span>
       </div>
       <div className="factor-bar-bg">
@@ -61,9 +52,19 @@ function FactorBar({ factor }: { factor: RecommendationFactor }) {
           }}
         />
       </div>
-      <div className="factor-detail">{factor.details}</div>
+      <div className="factor-detail">{factor.displayDetail}</div>
     </div>
   );
+}
+
+function getFactorNameKey(name: string): string {
+  switch (name) {
+    case 'Wind Speed': return 'recommendation.windSpeed';
+    case 'Airspace Restrictions': return 'recommendation.airspace';
+    case 'Light Conditions': return 'recommendation.light';
+    case 'Visibility & Rain': return 'recommendation.visibility';
+    default: return name;
+  }
 }
 
 interface Props {
@@ -71,25 +72,44 @@ interface Props {
 }
 
 export function RecommendationCard({ recommendation }: Props) {
+  const { t } = useTranslation();
   const r = recommendation;
+
+  const mainReasonText = r.mainReasonKey
+    ? t(`recommendation.${r.mainReasonKey}`, r.mainReasonParams ?? {})
+    : r.mainReason;
+
+  const weatherSummaryText = r.weatherSummaryKey
+    ? t(r.weatherSummaryKey, r.weatherSummaryParams ?? {})
+    : r.weatherSummary;
+
+  const factorsWithDisplay = r.factors.map((f: RecommendationFactor) => {
+    const displayName = t(getFactorNameKey(f.name), f.name);
+    let displayDetail = f.details;
+    if (f.detailKey && f.factorKey) {
+      displayDetail = t(`factors.${f.factorKey}.${f.detailKey}`, f.detailParams ?? {});
+    }
+    return { ...f, displayName, displayDetail };
+  });
+
   return (
     <div>
       <div className="rec-header">
         <ScoreRing score={r.overallScore} />
         <div className="rec-info">
-          <div className="rec-activity">{getActivityLabel(r.activity)}</div>
-          <div className="rec-reason">{r.mainReason}</div>
+          <div className="rec-activity">{t(`recommendation.${r.activity}`, r.activity)}</div>
+          <div className="rec-reason">{mainReasonText}</div>
         </div>
       </div>
 
       <div className="rec-meta-row">
-        <div className="rec-meta-item">📍 {r.nearbyPOIs} POIs</div>
-        <div className="rec-meta-item">✈️ {r.restrictions} restrictions</div>
-        <div className="rec-meta-item">🌤️ {r.weatherSummary}</div>
+        <div className="rec-meta-item">📍 {r.nearbyPOIs} {t('recommendation.pois')}</div>
+        <div className="rec-meta-item">✈️ {r.restrictions} {t('recommendation.restrictions')}</div>
+        <div className="rec-meta-item">🌤️ {weatherSummaryText}</div>
       </div>
 
       <div className="factors-section">
-        {r.factors.map((f, i) => (
+        {factorsWithDisplay.map((f, i) => (
           <FactorBar key={i} factor={f} />
         ))}
       </div>
